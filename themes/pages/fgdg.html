@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active/Inactive Button</title>
+  <style>
+    .button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    
+    .active {
+      background-color: #4CAF50; /* Green for active */
+      color: white;
+    }
+
+    .inactive {
+      background-color: #f44336; /* Red for inactive */
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="toggleButton" class="button inactive">Inactive</button>
+
+  <script>
+    // Get the button element
+    const button = document.getElementById('toggleButton');
+
+    // Add a click event listener to toggle the active/inactive state
+    button.addEventListener('click', function() {
+      if (button.classList.contains('inactive')) {
+        button.classList.remove('inactive');
+        button.classList.add('active');
+        button.textContent = "Active";
+      } else {
+        button.classList.remove('active');
+        button.classList.add('inactive');
+        button.textContent = "Inactive";
+      }
+    });
+  </script>
+
+</body>
+</html>
